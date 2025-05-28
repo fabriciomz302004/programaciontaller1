@@ -15,35 +15,10 @@ import org.thymeleaf.model.IModel;
 public class RegistroControlador {
     @GetMapping("registro")
     public String pageRegistro(Model model) {
-        model.addAttribute("empleado", new Registro() {
+        model.addAttribute("usuario", new Registro() {
         });
         return "registro/registro";
 
     }
 
-
-
-
-    @PostMapping("/enviarDatos")
-    public String enviarDatos(@Valid @ModelAttribute("empleado") Registro usuario,
-                              BindingResult result,
-                              Model model) {
-
-        if (result.hasErrors()) {
-            return "Empleado/formularioRegistro";
-        }
-
-        model.addAttribute("nombre", usuario.getNombre());
-        model.addAttribute("apellido", usuario.getApellido());
-        model.addAttribute("ciudad", usuario.getCiudad());
-        model.addAttribute("direccion", usuario.getDireccion());
-        model.addAttribute("email", usuario.getEmail());
-        model.addAttribute("postal", usuario.getPostal());
-        model.addAttribute("password", usuario.getPassword());
-        model.addAttribute("genero", usuario.getGenero());
-        model.addAttribute("edad", usuario.getEdad());
-        model.addAttribute("sueldo", usuario.getSueldo());
-
-        return "Empleado/vistaFormulario";
-    }
 }

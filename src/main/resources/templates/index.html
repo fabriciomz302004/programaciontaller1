@@ -7,7 +7,7 @@
     <link rel="stylesheet" th:href="@{/imagenes/estilos.css}" />
     <title>Title</title>
 </head>
-<body>
+<body class="fondo">
 
 
 <nav class="nav" >
@@ -23,18 +23,18 @@
             </svg>
         </button>
         <div class="hidden w-full md:block md:w-auto" id="navbar-default">
-            <ul class="font-medium flex flex-col p-4 md:p-0 mt-4 border border-gray-100 rounded-lg bg-gray-50 md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-white dark:bg-gray-800 md:dark:bg-gray-900 dark:border-gray-700">
+            <ul class="botones">
                 <li>
                     <a th:href="@{/index}" class="block py-2 px-3 text-white bg-blue-700 rounded-sm md:bg-transparent md:text-blue-700 md:p-0 dark:text-white md:dark:text-blue-500" aria-current="page">Inicio</a>
                 </li>
                 <li>
-                    <a  th:href="@{/nosotros}" class="block py-2 px-3 text-gray-900 rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-blue-700 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white ">Nosotros</a>
+                    <a  th:href="@{/nosotros}" class="block py-2 px-3 text-oranje-900 rounded-sm  md:hover:bg-transparent md:border-0 md:hover:text-blue-700 md:p-0 dark:text-white  dark:hover:bg-orange-700 dark:hover:text-blue ">Nosotros</a>
                 </li>
                 <li>
-                    <a th:href="@{/registro}" class="block py-2 px-3 text-gray-900 rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-blue-700 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white ">Registro</a>
+                    <a th:href="@{/registro}" class="block py-2 px-3 text-oranje-900 rounded-sm  md:hover:bg-transparent md:border-0 md:hover:text-blue-700 md:p-0 dark:text-white  dark:hover:bg-orange-700 dark:hover:text-blue ">Registro</a>
                 </li>
                 <li>
-                    <a th:href="@{/sesion}" class="block py-2 px-3 text-gray-900 rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-blue-700 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white ">Inicio Sesión</a>
+                    <a th:href="@{/sesion}" class="block py-2 px-3 text-oranje-900 rounded-sm  md:hover:bg-transparent md:border-0 md:hover:text-blue-700 md:p-0 dark:text-white  dark:hover:bg-orange-700 dark:hover:text-blue  ">Inicio Sesión</a>
                 </li>
 
             </ul>
@@ -44,7 +44,7 @@
 
 <!--carrusel-->
 
-<div id="indicators-carousel" class="relative w-full" data-carousel="static">
+<div id="indicators-carousel" class="contenido" data-carousel="static">
     <!-- Carousel wrapper -->
     <div class="relative h-56 overflow-hidden rounded-lg md:h-96">
         <!-- Item 1 -->
@@ -92,6 +92,43 @@
         </span>
     </button>
 </div>
+
+<header style="background-color: #c0392b; color: white; padding: 20px; font-size: 24px;">
+    Bienvenido a FIRE RESTAURANT 🍽️
+</header>
+
+<section style="margin: 20px; padding: 20px; background-color: white; border-radius: 10px; box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);">
+    <h2>Una experiencia gastronómica única</h2>
+    <p>Descubre el lugar donde el sabor y la pasión por la cocina se fusionan para brindarte momentos inolvidables.</p>
+    <p style="font-weight: bold;">🌟 Ingredientes frescos y recetas auténticas</p>
+    <p style="font-weight: bold;">🍷 Ambiente acogedor y servicio excepcional</p>
+    <p>Ven y déjate sorprender. ¡Tu mesa está lista! ✨</p>
+    <a href="#" style="display: inline-block; padding: 10px 20px; background-color: #c0392b; color: white; text-decoration: none; border-radius: 5px; margin-top: 10px;">Haz tu reserva</a>
+</section>
+
+
+<footer class="bg-white rounded-lg shadow-sm m-4 dark:bg-gray-800">
+    <div class="w-full mx-auto max-w-screen-xl p-4 md:flex md:items-center md:justify-between">
+      <span class="text-sm text-gray-500 sm:text-center dark:text-gray-400">© 2023 <a href="https://flowbite.com/" class="hover:underline">Flowbite™</a>. All Rights Reserved.
+    </span>
+        <ul class="flex flex-wrap items-center mt-3 text-sm font-medium text-gray-500 dark:text-gray-400 sm:mt-0">
+            <li>
+                <a href="#" class="hover:underline me-4 md:me-6">About</a>
+            </li>
+            <li>
+                <a href="#" class="hover:underline me-4 md:me-6">Privacy Policy</a>
+            </li>
+            <li>
+                <a href="#" class="hover:underline me-4 md:me-6">Licensing</a>
+            </li>
+            <li>
+                <a href="#" class="hover:underline">Contact</a>
+            </li>
+        </ul>
+    </div>
+</footer>
+
+
 
 
 
