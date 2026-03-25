@@ -1,136 +1,315 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http:/www.thymeleaf.org" >
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <title>FIRE RESTAURANT</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" rel="stylesheet" />
     <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
-    <link rel="stylesheet" th:href="@{/imagenes/estilos.css}" />
-    <title>Title</title>
+
 </head>
-<body class="fondo">
 
-
-<nav class="nav" >
-    <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
-        <a href="https://flowbite.com/" class="flex items-center space-x-3 rtl:space-x-reverse">
-            <img src="../imagenes/fire.svg" class="h-8" alt="Flowbite Logo" />
-            <span class="self-center text-2xl font-semibold whitespace-nowrap dark:text-white">FIRE RESTAURANT</span>
-        </a>
-        <button data-collapse-toggle="navbar-default" type="button" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600" aria-controls="navbar-default" aria-expanded="false">
-            <span class="sr-only">Open main menu</span>
-            <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 17 14">
-                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 1h15M1 7h15M1 13h15"/>
-            </svg>
-        </button>
-        <div class="hidden w-full md:block md:w-auto" id="navbar-default">
-            <ul class="botones">
-                <li>
-                    <a th:href="@{/index}" class="block py-2 px-3 text-white bg-blue-700 rounded-sm md:bg-transparent md:text-blue-700 md:p-0 dark:text-white md:dark:text-blue-500" aria-current="page">Inicio</a>
-                </li>
-                <li>
-                    <a  th:href="@{/nosotros}" class="block py-2 px-3 text-oranje-900 rounded-sm  md:hover:bg-transparent md:border-0 md:hover:text-blue-700 md:p-0 dark:text-white  dark:hover:bg-orange-700 dark:hover:text-blue ">Nosotros</a>
-                </li>
-                <li>
-                    <a th:href="@{/registro}" class="block py-2 px-3 text-oranje-900 rounded-sm  md:hover:bg-transparent md:border-0 md:hover:text-blue-700 md:p-0 dark:text-white  dark:hover:bg-orange-700 dark:hover:text-blue ">Registro</a>
-                </li>
-                <li>
-                    <a th:href="@{/sesion}" class="block py-2 px-3 text-oranje-900 rounded-sm  md:hover:bg-transparent md:border-0 md:hover:text-blue-700 md:p-0 dark:text-white  dark:hover:bg-orange-700 dark:hover:text-blue  ">Inicio Sesión</a>
-                </li>
-
-            </ul>
+<body>
+<!-- Barra de navegación -->
+<nav class="bg-white shadow-lg sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4">
+        <div class="flex justify-between">
+            <div class="flex space-x-7">
+                <!-- Logo -->
+                <div>
+                    <a href="#" class="flex items-center py-4 px-2">
+                        <svg class="h-8 w-8 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z"/>
+                        </svg>
+                        <span class="font-bold text-gray-800 text-lg ml-2">FIRE RESTAURANT</span>
+                    </a>
+                </div>
+                <!-- Menú principal -->
+                <div class="hidden md:flex items-center space-x-1">
+                    <a href="#" class="nav-link py-4 px-2 border-b-4 border-yellow-500">Home</a>
+                    <a href="formularioCliente" class="nav-link py-4 px-2">Registro</a>
+                    <a href="#" class="nav-link py-4 px-2">Nosotros</a>
+                </div>
+            </div>
+            <!-- Botón móvil -->
+            <div class="md:hidden flex items-center">
+                <button class="outline-none mobile-menu-button">
+                    <svg class="w-6 h-6 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
         </div>
+    </div>
+    <!-- Menú móvil -->
+    <div class="hidden mobile-menu">
+        <ul>
+            <li><a href="#" class="block text-sm px-2 py-4 hover:bg-yellow-100">Home</a></li>
+            <li><a href="formularioCliente" class="block text-sm px-2 py-4 hover:bg-yellow-100">Registro</a></li>
+            <li><a href="#" class="block text-sm px-2 py-4 hover:bg-yellow-100">Nosotros</a></li>
+        </ul>
     </div>
 </nav>
 
-<!--carrusel-->
+<!-- Header con efecto de fuego -->
+<header class="bg-gradient-to-b from-yellow-500 to-yellow-300 shadow-xl p-6 mb-8 relative overflow-hidden">
+    <!-- Efecto de fuego más intenso -->
+    <div class="absolute inset-0 flame-effect bg-gradient-to-b from-yellow-300/20 via-yellow-400/30 to-yellow-500/20 animate-pulse"></div>
 
-<div id="indicators-carousel" class="contenido" data-carousel="static">
-    <!-- Carousel wrapper -->
-    <div class="relative h-56 overflow-hidden rounded-lg md:h-96">
-        <!-- Item 1 -->
-        <div class="hidden duration-700 ease-in-out" data-carousel-item="active">
-            <img src="https://img.freepik.com/vector-premium/menu-comida-promocion-restaurante-publicacion-cuadrada-carrusel-instagram-redes-sociales-plantillas-fotos-editables_339362-47.jpg" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
-        </div>
-        <!-- Item 2 -->
-        <div class="hidden duration-700 ease-in-out" data-carousel-item>
-            <img src="https://img.freepik.com/vector-gratis/plantilla-portada-facebook-fiesta-barbacoa_23-2150854086.jpg?semt=ais_hybrid&w=740" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
-        </div>
-        <!-- Item 3 -->
-        <div class="hidden duration-700 ease-in-out" data-carousel-item>
-            <img src="https://www.infobae.com/new-resizer/B3NjQGuAWEypHygK7ZTbHY9PJTs=/arc-anglerfish-arc2-prod-infobae/public/MECEO3IQTJCZ5JCAL2FP7XSN6E.png" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
-        </div>
-        <!-- Item 4 -->
-        <div class="hidden duration-700 ease-in-out" data-carousel-item>
-            <img src="https://img.freepik.com/foto-gratis/filete-parrilla-brocheta-servido-plato-rustico-ia-generativa_188544-8374.jpg" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
-        </div>
-        <!-- Item 5 -->
+    <div class="max-w-7xl mx-auto text-center relative z-10">
+        <h1 class="text-5xl font-black text-white drop-shadow-lg mb-3 tracking-tighter font-['Oswald']">
+            <span class="bg-clip-text text-transparent bg-gradient-to-r from-yellow-200 to-yellow-600">FIRE RESTAURANT</span>
+        </h1>
+        <p class="text-2xl text-yellow-100 font-bold italic">
+            ¡LA MEJOR PARRILLA DE LA CIUDAD!
+        </p>
 
-    </div>
-    <!-- Slider indicators -->
-    <div class="absolute z-30 flex -translate-x-1/2 space-x-3 rtl:space-x-reverse bottom-5 left-1/2">
-        <button type="button" class="w-3 h-3 rounded-full" aria-current="true" aria-label="Slide 1" data-carousel-slide-to="0"></button>
-        <button type="button" class="w-3 h-3 rounded-full" aria-current="false" aria-label="Slide 2" data-carousel-slide-to="1"></button>
-        <button type="button" class="w-3 h-3 rounded-full" aria-current="false" aria-label="Slide 3" data-carousel-slide-to="2"></button>
-        <button type="button" class="w-3 h-3 rounded-full" aria-current="false" aria-label="Slide 4" data-carousel-slide-to="3"></button>
-        <button type="button" class="w-3 h-3 rounded-full" aria-current="false" aria-label="Slide 5" data-carousel-slide-to="4"></button>
-    </div>
-    <!-- Slider controls -->
-    <button type="button" class="absolute top-0 start-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer group focus:outline-none" data-carousel-prev>
-        <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/30 dark:bg-gray-800/30 group-hover:bg-white/50 dark:group-hover:bg-gray-800/60 group-focus:ring-4 group-focus:ring-white dark:group-focus:ring-gray-800/70 group-focus:outline-none">
-            <svg class="w-4 h-4 text-white dark:text-gray-800 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">
-                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 1 1 5l4 4"/>
+        <!-- Elementos decorativos de fuego con colores más vibrantes -->
+        <div class="flex justify-center mt-4 space-x-6">
+            <svg class="w-8 h-8 text-yellow-200 animate-bounce" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M12.395 2.553a1 1 0 00-1.45-.385c-.345.23-.614.558-.822.88-.214.33-.403.713-.57 1.116-.334.804-.614 1.768-.84 2.734a31.365 31.365 0 00-.613 3.58 2.64 2.64 0 01-.945-1.067c-.328-.68-.398-1.534-.398-2.654A1 1 0 005.05 6.05 6.981 6.981 0 003 11a7 7 0 1011.95-4.95c-.592-.591-.98-.985-1.348-1.467-.363-.476-.724-1.063-1.207-2.03zM12.12 15.12A3 3 0 017 13s.879.5 2.5.5c0-1 .5-4 1.25-4.5.5 1 .786 1.293 1.371 1.879A2.99 2.99 0 0113 13a2.99 2.99 0 01-.879 2.121z" clip-rule="evenodd"/>
             </svg>
-            <span class="sr-only">Previous</span>
-        </span>
+            <svg class="w-8 h-8 text-yellow-300 animate-pulse" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M5.5 16a3.5 3.5 0 01-.369-6.98 4 4 0 117.753-1.977A4.5 4.5 0 1113.5 16h-8z"/>
+            </svg>
+            <svg class="w-8 h-8 text-yellow-400 animate-bounce" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M12.395 2.553a1 1 0 00-1.45-.385c-.345.23-.614.558-.822.88-.214.33-.403.713-.57 1.116-.334.804-.614 1.768-.84 2.734a31.365 31.365 0 00-.613 3.58 2.64 2.64 0 01-.945-1.067c-.328-.68-.398-1.534-.398-2.654A1 1 0 005.05 6.05 6.981 6.981 0 003 11a7 7 0 1011.95-4.95c-.592-.591-.98-.985-1.348-1.467-.363-.476-.724-1.063-1.207-2.03zM12.12 15.12A3 3 0 017 13s.879.5 2.5.5c0-1 .5-4 1.25-4.5.5 1 .786 1.293 1.371 1.879A2.99 2.99 0 0113 13a2.99 2.99 0 01-.879 2.121z" clip-rule="evenodd"/>
+            </svg>
+        </div>
+    </div>
+</header>
+
+
+<!-- Carousel con platos de parrilla -->
+<div id="default-carousel" class="relative w-full max-w-6xl mx-auto mb-12 rounded-xl overflow-hidden shadow-xl" data-carousel="slide">
+    <div class="relative h-64 md:h-96">
+        <div class="hidden duration-700 ease-in-out" data-carousel-item>
+            <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+                 class="absolute block w-full h-full object-cover"
+                 alt="Parrilla de carne">
+        </div>
+        <div class="hidden duration-700 ease-in-out" data-carousel-item>
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+                 class="absolute block w-full h-full object-cover"
+                 alt="Asado">
+        </div>
+        <div class="hidden duration-700 ease-in-out" data-carousel-item>
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+                 class="absolute block w-full h-full object-cover"
+                 alt="Buffet de parrilla">
+        </div>
+    </div>
+
+    <!-- Indicators -->
+    <div class="absolute z-30 flex -translate-x-1/2 bottom-5 left-1/2 space-x-3">
+        <button type="button" class="w-3 h-3 rounded-full carousel-indicator" data-carousel-slide-to="0"></button>
+        <button type="button" class="w-3 h-3 rounded-full carousel-indicator" data-carousel-slide-to="1"></button>
+        <button type="button" class="w-3 h-3 rounded-full carousel-indicator" data-carousel-slide-to="2"></button>
+    </div>
+
+    <!-- Controls -->
+    <button type="button" class="absolute top-0 start-0 z-30 flex items-center justify-center h-full px-4 group focus:outline-none" data-carousel-prev>
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full carousel-control">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                </svg>
+            </span>
     </button>
-    <button type="button" class="absolute top-0 end-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer group focus:outline-none" data-carousel-next>
-        <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/30 dark:bg-gray-800/30 group-hover:bg-white/50 dark:group-hover:bg-gray-800/60 group-focus:ring-4 group-focus:ring-white dark:group-focus:ring-gray-800/70 group-focus:outline-none">
-            <svg class="w-4 h-4 text-white dark:text-gray-800 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">
-                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 9 4-4-4-4"/>
-            </svg>
-            <span class="sr-only">Next</span>
-        </span>
+    <button type="button" class="absolute top-0 end-0 z-30 flex items-center justify-center h-full px-4 group focus:outline-none" data-carousel-next>
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full carousel-control">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                </svg>
+            </span>
     </button>
 </div>
 
-<header style="background-color: #c0392b; color: white; padding: 20px; font-size: 24px;">
-    Bienvenido a FIRE RESTAURANT 🍽️
-</header>
+<!-- Main actions section -->
+<section class="text-center mb-16 max-w-4xl mx-auto px-4">
+    <h2 class="text-2xl font-bold text-yellow-600 mb-8 uppercase tracking-wider">
+       Aqui puedes resgistrarte y tener una experiencia única en nuestro restaurante
+    </h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; padding: 20px;">
 
-<section style="margin: 20px; padding: 20px; background-color: white; border-radius: 10px; box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);">
-    <h2>Una experiencia gastronómica única</h2>
-    <p>Descubre el lugar donde el sabor y la pasión por la cocina se fusionan para brindarte momentos inolvidables.</p>
-    <p style="font-weight: bold;">🌟 Ingredientes frescos y recetas auténticas</p>
-    <p style="font-weight: bold;">🍷 Ambiente acogedor y servicio excepcional</p>
-    <p>Ven y déjate sorprender. ¡Tu mesa está lista! ✨</p>
-    <a href="#" style="display: inline-block; padding: 10px 20px; background-color: #c0392b; color: white; text-decoration: none; border-radius: 5px; margin-top: 10px;">Haz tu reserva</a>
+        <!-- Cliente -->
+        <a href="formularioCliente" style="background-color: #D4A017; color: white; font-weight: bold; border-radius: 12px; padding: 20px; text-align: center; text-decoration: none; box-shadow: 0 4px 8px rgba(0,0,0,0.1); display: flex; flex-direction: column; align-items: center; transition: transform 0.3s;">
+            <svg style="width: 40px; height: 40px; margin-bottom: 10px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+            </svg>
+            Cliente
+        </a>
+
+        <!-- Mesero -->
+        <a href="formularioMeseros" style="background-color: #D4A017; color: white; font-weight: bold; border-radius: 12px; padding: 20px; text-align: center; text-decoration: none; box-shadow: 0 4px 8px rgba(0,0,0,0.1); display: flex; flex-direction: column; align-items: center; transition: transform 0.3s;">
+            <svg style="width: 40px; height: 40px; margin-bottom: 10px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+            </svg>
+            Mesero
+        </a>
+
+        <!-- Platos -->
+        <a href="/formularioPlatos" style="background-color: #D4A017; color: white; font-weight: bold; border-radius: 12px; padding: 20px; text-align: center; text-decoration: none; box-shadow: 0 4px 8px rgba(0,0,0,0.1); display: flex; flex-direction: column; align-items: center; transition: transform 0.3s;">
+            <svg style="width: 40px; height: 40px; margin-bottom: 10px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+            </svg>
+            Platos
+        </a>
+
+        <!-- Mesa -->
+        <a href="/formularioMesas" style="background-color: #D4A017; color: white; font-weight: bold; border-radius: 12px; padding: 20px; text-align: center; text-decoration: none; box-shadow: 0 4px 8px rgba(0,0,0,0.1); display: flex; flex-direction: column; align-items: center; transition: transform 0.3s;">
+            <svg style="width: 40px; height: 40px; margin-bottom: 10px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+            </svg>
+            Mesa
+        </a>
+
+        <!-- Lista Cliente -->
+        <a href="clientes" style="background-color: #333; color: white; font-weight: bold; border-radius: 12px; padding: 20px; text-align: center; text-decoration: none; box-shadow: 0 4px 8px rgba(0,0,0,0.1); display: flex; flex-direction: column; align-items: center; transition: transform 0.3s;">
+            <svg style="width: 40px; height: 40px; margin-bottom: 10px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
+            </svg>
+            Lista Cliente
+        </a>
+
+        <!-- Lista Meseros -->
+        <a href="meseros" style="background-color: #333; color: white; font-weight: bold; border-radius: 12px; padding: 20px; text-align: center; text-decoration: none; box-shadow: 0 4px 8px rgba(0,0,0,0.1); display: flex; flex-direction: column; align-items: center; transition: transform 0.3s;">
+            <svg style="width: 40px; height: 40px; margin-bottom: 10px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+            </svg>
+            Lista Meseros
+        </a>
+
+        <!-- Lista Platos -->
+        <a href="platos" style="background-color: #333; color: white; font-weight: bold; border-radius: 12px; padding: 20px; text-align: center; text-decoration: none; box-shadow: 0 4px 8px rgba(0,0,0,0.1); display: flex; flex-direction: column; align-items: center; transition: transform 0.3s;">
+            <svg style="width: 40px; height: 40px; margin-bottom: 10px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+            Lista Platos
+        </a>
+
+        <!-- Lista Mesa -->
+        <a href="mesas" style="background-color: #333; color: white; font-weight: bold; border-radius: 12px; padding: 20px; text-align: center; text-decoration: none; box-shadow: 0 4px 8px rgba(0,0,0,0.1); display: flex; flex-direction: column; align-items: center; transition: transform 0.3s;">
+            <svg style="width: 40px; height: 40px; margin-bottom: 10px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+            </svg>
+            Lista Mesa
+        </a>
+    </div>
 </section>
 
+<footer class="bg-gradient-to-r from-yellow-600 to-yellow-500 shadow-xl p-6 text-center relative overflow-hidden border-t-4 border-white">
+    <!-- Efecto de fuego sutil -->
+    <div class="absolute inset-0 flame-effect"></div>
 
-<footer class="bg-white rounded-lg shadow-sm m-4 dark:bg-gray-800">
-    <div class="w-full mx-auto max-w-screen-xl p-4 md:flex md:items-center md:justify-between">
-      <span class="text-sm text-gray-500 sm:text-center dark:text-gray-400">© 2023 <a href="https://flowbite.com/" class="hover:underline">Flowbite™</a>. All Rights Reserved.
-    </span>
-        <ul class="flex flex-wrap items-center mt-3 text-sm font-medium text-gray-500 dark:text-gray-400 sm:mt-0">
-            <li>
-                <a href="#" class="hover:underline me-4 md:me-6">About</a>
-            </li>
-            <li>
-                <a href="#" class="hover:underline me-4 md:me-6">Privacy Policy</a>
-            </li>
-            <li>
-                <a href="#" class="hover:underline me-4 md:me-6">Licensing</a>
-            </li>
-            <li>
-                <a href="#" class="hover:underline">Contact</a>
-            </li>
-        </ul>
+    <div class="max-w-6xl mx-auto relative z-10">
+        <div class="flex flex-col md:flex-row justify-between items-center">
+            <!-- Logo -->
+            <div class="mb-4 md:mb-0">
+                <svg class="h-14 w-14 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z"/>
+                </svg>
+            </div>
+
+            <!-- Texto central -->
+            <div class="order-first md:order-none mb-4 md:mb-0">
+                <p class="text-white font-bold text-lg italic">
+                    ¡Sabor que enciende tus sentidos!
+                </p>
+            </div>
+
+            <!-- Información legal -->
+            <div class="text-white">
+                <p class="text-white font-semibold text-sm md:text-base">
+                    &copy; 2025 FIRE RESTAURANT
+                </p>
+                <p class="text-white/90 mt-1 text-xs md:text-sm">
+                    "Desde 2010 sirviendo las mejores carnes"
+                </p>
+                <div class="flex justify-center space-x-4 mt-2">
+                    <a href="#" class="text-white hover:text-gray-900 transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+                    </a>
+                    <a href="#" class="text-white hover:text-gray-900 transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z"/></svg>
+                    </a>
+                    <a href="#" class="text-white hover:text-gray-900 transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
     </div>
 </footer>
 
+<script>
+    // Menú móvil
+    const btn = document.querySelector("button.mobile-menu-button");
+    const menu = document.querySelector(".mobile-menu");
 
-
-
-
+    btn.addEventListener("click", () => {
+        menu.classList.toggle("hidden");
+    });
+</script>
 </body>
 </html>
+
+<style>
+    :root {
+        --fire-yellow: #FFD700;
+        --fire-dark: #1A1A1A;
+        --fire-light: #FFFFFF;
+        --fire-orange: #FF8C00;
+    }
+    body {
+        background-color: var(--fire-light);
+        font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+    .fire-btn {
+        background-color: var(--fire-yellow);
+        color: var(--fire-dark);
+        transition: all 0.3s ease;
+        font-weight: bold;
+    }
+    .fire-btn:hover {
+        background-color: var(--fire-orange);
+        transform: translateY(-2px);
+        color: var(--fire-light);
+    }
+    .carousel-indicator {
+        background-color: var(--fire-yellow);
+    }
+    .carousel-control {
+        background-color: rgba(255, 215, 0, 0.7) !important;
+    }
+    .carousel-control:hover {
+        background-color: var(--fire-yellow) !important;
+    }
+    .nav-link {
+        color: var(--fire-dark);
+        font-weight: 600;
+        transition: all 0.3s;
+    }
+    .nav-link:hover {
+        color: var(--fire-orange);
+    }
+    .flame-effect {
+        background: linear-gradient(to bottom, transparent, var(--fire-yellow));
+        opacity: 0.2;
+    }
+
+<style>
+@keyframes flicker {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+.flame-effect {
+    background: radial-gradient(ellipse at center,
+        rgba(255, 236, 79, 0.4) 0%,
+        rgba(255, 190, 0, 0.3) 40%,
+        rgba(255, 130, 0, 0.2) 100%);
+    animation: flicker 2s infinite alternate;
+}
+</style>
+</style>

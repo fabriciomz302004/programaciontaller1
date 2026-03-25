@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de Cliente - Parrilla</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body style="font-family: 'Montserrat', sans-serif; background-color: #FFF9E6; margin: 0; padding: 20px;">
+
+<div style="max-width: 600px; margin: 30px auto; padding: 25px; background-color: white; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border: 2px solid #FFD700;">
+
+    <!-- Encabezado -->
+    <div style="background-color: #D4A017; color: white; padding: 15px; border-radius: 6px 6px 0 0; margin: -25px -25px 20px -25px; position: relative;">
+        <h1 style="text-align: center; font-size: 24px; font-weight: 700; margin: 0; text-transform: uppercase; letter-spacing: 1px;">REGISTRO DE CLIENTE</h1>
+        <div style="position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background-color: #FFC72C;"></div>
+    </div>
+
+    <form th:action="@{/guardarCliente}" method="post" th:object="${cliente}" enctype="multipart/form-data" style="display: grid; grid-gap: 15px;">
+
+        <input type="hidden" th:field="*{id}" id="id"/>
+
+        <!-- Cédula -->
+        <div style="background-color: #FFF4D4; padding: 12px; border-radius: 6px; border: 1px solid #FFD700;">
+            <label for="cedula" style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #D4A017; text-transform: uppercase;">CÉDULA</label>
+            <input type="text" th:field="*{cedula}" id="cedula"
+                   style="width: 100%; padding: 10px 12px; border: 1px solid [[${#fields.hasErrors('cedula')} ? '#E74C3C' : '#FFE8A1']]; border-radius: 4px; font-size: 14px; background-color: white; box-sizing: border-box;">
+            <div th:if="${#fields.hasErrors('cedula')}" th:errors="*{cedula}" style="color: #E74C3C; font-size: 12px; margin-top: 5px; font-weight: 600;"></div>
+        </div>
+
+        <!-- Nombre -->
+        <div style="background-color: #FFF4D4; padding: 12px; border-radius: 6px; border: 1px solid #FFD700;">
+            <label for="nombre" style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #D4A017; text-transform: uppercase;">NOMBRE</label>
+            <input type="text" th:field="*{nombre}" id="nombre"
+                   style="width: 100%; padding: 10px 12px; border: 1px solid [[${#fields.hasErrors('nombre')} ? '#E74C3C' : '#FFE8A1']]; border-radius: 4px; font-size: 14px; background-color: white; box-sizing: border-box;">
+            <div th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}" style="color: #E74C3C; font-size: 12px; margin-top: 5px; font-weight: 600;"></div>
+        </div>
+
+        <!-- Apellido -->
+        <div style="background-color: #FFF4D4; padding: 12px; border-radius: 6px; border: 1px solid #FFD700;">
+            <label for="apellido" style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #D4A017; text-transform: uppercase;">APELLIDO</label>
+            <input type="text" th:field="*{apellido}" id="apellido"
+                   style="width: 100%; padding: 10px 12px; border: 1px solid [[${#fields.hasErrors('apellido')} ? '#E74C3C' : '#FFE8A1']]; border-radius: 4px; font-size: 14px; background-color: white; box-sizing: border-box;">
+            <div th:if="${#fields.hasErrors('apellido')}" th:errors="*{apellido}" style="color: #E74C3C; font-size: 12px; margin-top: 5px; font-weight: 600;"></div>
+        </div>
+
+        <!-- Dirección -->
+        <div style="background-color: #FFF4D4; padding: 12px; border-radius: 6px; border: 1px solid #FFD700;">
+            <label for="direccion" style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #D4A017; text-transform: uppercase;">DIRECCIÓN</label>
+            <input type="text" th:field="*{direccion}" id="direccion"
+                   style="width: 100%; padding: 10px 12px; border: 1px solid [[${#fields.hasErrors('direccion')} ? '#E74C3C' : '#FFE8A1']]; border-radius: 4px; font-size: 14px; background-color: white; box-sizing: border-box;">
+            <div th:if="${#fields.hasErrors('direccion')}" th:errors="*{direccion}" style="color: #E74C3C; font-size: 12px; margin-top: 5px; font-weight: 600;"></div>
+        </div>
+
+        <!-- telefono -->
+        <div style="background-color: #FFF4D4; padding: 12px; border-radius: 6px; border: 1px solid #FFD700;">
+            <label for="telefono" style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #D4A017; text-transform: uppercase;">TELÉFONO</label>
+            <input type="text" th:field="*{telefono}" id="telefono"
+                   style="width: 100%; padding: 10px 12px; border: 1px solid [[${#fields.hasErrors('telefono')} ? '#E74C3C' : '#FFE8A1']]; border-radius: 4px; font-size: 14px; background-color: white; box-sizing: border-box;">
+            <div th:if="${#fields.hasErrors('telefono')}" th:errors="*{telefono}" style="color: #E74C3C; font-size: 12px; margin-top: 5px; font-weight: 600;"></div>
+
+
+        <!-- Botones -->
+        <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 20px;">
+            <button type="submit" style="background-color: #D4A017; color: white; padding: 12px; border: none; border-radius: 20px; font-weight: 600; font-size: 16px; text-transform: uppercase; cursor: pointer; transition: all 0.3s ease;">
+                Guardar Cliente
+            </button>
+            <a th:href="@{/index}" style="background-color: #333; color: white; padding: 12px; border: none; border-radius: 20px; font-weight: 600; font-size: 16px; text-transform: uppercase; cursor: pointer; transition: all 0.3s ease; text-align: center; text-decoration: none;">
+                Volver al Inicio
+            </a>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>

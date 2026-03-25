@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de Mesa- Parrilla</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body style="font-family: 'Montserrat', sans-serif; background-color: #FFF9E6; margin: 0; padding: 20px;">
+
+<div style="max-width: 600px; margin: 30px auto; padding: 25px; background-color: white; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border: 2px solid #FFD700;">
+
+    <!-- Encabezado -->
+    <div style="background-color: #D4A017; color: white; padding: 15px; border-radius: 6px 6px 0 0; margin: -25px -25px 20px -25px; position: relative;">
+        <h1 style="text-align: center; font-size: 24px; font-weight: 700; margin: 0; text-transform: uppercase; letter-spacing: 1px;">REGISTRO DE CLIENTE</h1>
+        <div style="position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background-color: #FFC72C;"></div>
+    </div>
+
+    <form th:action="@{/guardarMesa}" method="post" th:object="${mesa}" enctype="multipart/form-data" style="display: grid; grid-gap: 15px;">
+
+        <input type="hidden" th:field="*{id}" id="id"/>
+
+        <!-- Cliente -->
+        <div class="bg-yellow-50 p-4 rounded-lg border-2 border-yellow-400 shadow-md mb-4">
+            <label for="cliente" class="block mb-3 text-base font-bold text-yellow-700 uppercase tracking-wider">CLIENTE</label>
+            <select id="cliente" name="cliente.id" th:field="*{cliente.id}"
+                    class="w-full px-5 py-3 border-2 border-yellow-300 rounded-lg text-base focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 bg-white transition-all duration-200">
+                <option value="">Seleccione un cliente</option>
+                <option th:each="cliente : ${clientes}"
+                        th:value="${cliente.id}"
+                        th:text="${cliente.nombre + ' ' + cliente.apellido}">
+                </option>
+            </select>
+        </div>
+
+        <!-- Mesero -->
+        <div class="bg-yellow-50 p-4 rounded-lg border-2 border-yellow-400 shadow-md mb-4">
+            <label for="mesero" class="block mb-3 text-base font-bold text-yellow-700 uppercase tracking-wider">MESERO</label>
+            <select id="mesero" name="mesero.id" th:field="*{mesero.id}"
+                    class="w-full px-5 py-3 border-2 border-yellow-300 rounded-lg text-base focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 bg-white transition-all duration-200">
+                <option value="">Seleccione un mesero</option>
+                <option th:each="mesero : ${meseros}"
+                        th:value="${mesero.id}"
+                        th:text="${mesero.nombre + ' ' + mesero.apellido}">
+                </option>
+            </select>
+        </div>
+
+        <!-- Plato -->
+        <div class="bg-yellow-50 p-4 rounded-lg border-2 border-yellow-400 shadow-md mb-4">
+            <label for="plato" class="block mb-3 text-base font-bold text-yellow-700 uppercase tracking-wider">PLATO</label>
+            <select id="plato" name="plato.id" th:field="*{plato.id}"
+                    class="w-full px-5 py-3 border-2 border-yellow-300 rounded-lg text-base focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 bg-white transition-all duration-200">
+                <option value="">Seleccione un plato</option>
+                <option th:each="plato : ${platos}"
+                        th:value="${plato.id}"
+                        th:text="${plato.nombre + ' ($' + plato.precio + ')'}">
+                </option>
+            </select>
+        </div>
+
+        <!-- Botones -->
+        <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 20px;">
+            <button type="submit" style="background-color: #D4A017; color: white; padding: 12px; border: none; border-radius: 20px; font-weight: 600; font-size: 16px; text-transform: uppercase; cursor: pointer; transition: all 0.3s ease;">
+                Guardar Mesa
+            </button>
+            <a th:href="@{/index}" style="background-color: #333; color: white; padding: 12px; border: none; border-radius: 20px; font-weight: 600; font-size: 16px; text-transform: uppercase; cursor: pointer; transition: all 0.3s ease; text-align: center; text-decoration: none;">
+                Volver al Inicio
+            </a>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>
